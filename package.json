@@ -1,0 +1,7 @@
+{
+  "name": "agent-site",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
