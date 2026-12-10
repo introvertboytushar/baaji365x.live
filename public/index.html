@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>এজেন্ট লিস্ট</title>
+<meta name="description" content="এজেন্ট লিস্ট — নাম, আইডি বা নম্বর দিয়ে খুঁজুন">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><i>★</i><span>Agent Directory</span></div>
+  <button class="btn" id="theme" aria-label="থিম পরিবর্তন">◐</button>
+  <button class="btn pri" id="cmpBtn">⚠ অভিযোগ</button>
+</div></header>
+
+<main>
+  <h1>এজেন্ট লিস্ট</h1>
+  <p class="sub">নাম, আইডি বা নম্বর দিয়ে খুঁজুন। লেনদেনের আগে এজেন্টের তথ্য নিজে যাচাই করুন।</p>
+
+  <section class="stats" aria-label="সারসংক্ষেপ">
+    <div class="stat"><b id="sTotal">0</b><span>মোট এজেন্ট</span></div>
+    <div class="stat"><b id="sOn">0</b><span>এখন অনলাইন</span></div>
+    <div class="stat"><b id="sVer">0</b><span>ভেরিফাইড</span></div>
+  </section>
+
+  <section class="tools">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="এজেন্টের নাম, আইডি বা নম্বর লিখুন" autocomplete="off" aria-label="এজেন্ট খুঁজুন">
+    </div>
+    <div class="row" id="methods" role="group" aria-label="পেমেন্ট মাধ্যম"></div>
+    <div class="row">
+      <button class="chip" data-f="on" aria-pressed="false">অনলাইন</button>
+      <button class="chip" data-f="ver" aria-pressed="false">ভেরিফাইড</button>
+      <button class="chip" data-f="fav" aria-pressed="false">★ ফেভারিট</button>
+      <select id="sort" aria-label="সাজান">
+        <option value="rating">রেটিং অনুযায়ী</option>
+        <option value="name">নাম (A–Z)</option>
+        <option value="new">নতুন আগে</option>
+      </select>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="list"></div>
+  <button class="btn more" id="more" hidden>আরও দেখুন</button>
+
+  <p class="note"><b>সতর্কতা:</b> কোনো এজেন্টের বিরুদ্ধে অভিযোগ থাকলে কার্ডের "⚠ অভিযোগ" বাটনে চাপুন, অভিযোগ সরাসরি WhatsApp এ যাবে। এই লিস্টের তথ্য উদাহরণ মাত্র। কেউ আগাম টাকা চাইলে বা OTP/পাসওয়ার্ড চাইলে সতর্ক থাকুন। জুয়া ঝুঁকিপূর্ণ ও আসক্তি তৈরি করতে পারে; ১৮+ এবং আপনার এলাকার আইন মেনে চলুন।</p>
+</main>
+
+<dialog id="cmpDlg"><form class="fm" id="cmpForm" method="dialog"><h2>অভিযোগ জানান</h2><p class="meta" style="margin:0">আপনার অভিযোগ সরাসরি আমাদের WhatsApp এ পাঠানো হবে।</p><label>এজেন্টের নাম / আইডি<input id="cAg" maxlength="80"></label><label>অভিযোগের ধরন<select id="cType"><option>টাকা নিয়ে সেবা দেয়নি</option><option>প্রতারণা / ভুয়া এজেন্ট</option><option>বেশি চার্জ চেয়েছে</option><option>খারাপ আচরণ</option><option>অন্যান্য</option></select></label><label>বিস্তারিত<textarea id="cDet" rows="4" maxlength="600" style="width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px"></textarea></label><label>আপনার নাম / নম্বর (ঐচ্ছিক)<input id="cMe" maxlength="40"></label><div class="err" id="cErr"></div><div class="row"><button class="btn" type="button" id="cCancel">বাতিল</button><a class="btn pri" id="cSend" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none;display:grid;place-items:center">WhatsApp এ পাঠান</a></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
