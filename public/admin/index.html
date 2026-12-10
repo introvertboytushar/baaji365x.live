@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অ্যাডমিন প্যানেল</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.box{max-width:380px;margin:50px auto;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);display:grid;gap:12px}
+.box label,.fm label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.box input{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tb input{flex:1;min-width:180px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surf);padding:0 12px}
+.rw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.rm{flex:1;min-width:200px}.rm b{display:block}
+.ra{display:flex;gap:6px;flex-wrap:wrap}
+.ra button{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:13px;font-weight:600;min-height:36px}
+.ra .danger{color:#d6334a;border-color:#d6334a55}
+.chk{display:flex!important;grid-template-columns:none!important;align-items:center;gap:8px!important}
+.chk input{width:20px!important;height:20px!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><i>★</i><span>অ্যাডমিন প্যানেল</span></div>
+  <a class="btn" href="/" style="text-decoration:none;display:grid;place-items:center">সাইট দেখুন</a>
+  <button class="btn" id="theme" aria-label="থিম">◐</button>
+  <button class="btn" id="logout" hidden>লগআউট</button>
+</div></header>
+
+<main>
+  <section id="loginBox" class="box" hidden>
+    <h1 style="margin:0">অ্যাডমিন লগইন</h1>
+    <form id="lf" style="display:grid;gap:12px">
+      <label>পাসওয়ার্ড<input id="pw" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="lerr"></div>
+      <button class="btn pri" type="submit">লগইন</button>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <h1>এজেন্ট ম্যানেজমেন্ট</h1>
+    <p class="sub">এখানে যা বদলাবেন, সাথে সাথে পাবলিক সাইটে লাইভ হবে।</p>
+    <div class="stats">
+      <div class="stat"><b id="sT">0</b><span>মোট</span></div>
+      <div class="stat"><b id="sO">0</b><span>অনলাইন</span></div>
+      <div class="stat"><b id="sV">0</b><span>ভেরিফাইড</span></div>
+    </div>
+    <div class="tb">
+      <input id="aq" type="search" placeholder="নাম, আইডি বা নম্বর খুঁজুন" aria-label="খুঁজুন">
+      <button class="btn pri" id="aNew">+ নতুন এজেন্ট</button>
+      <button class="btn" id="aImp">CSV ইমপোর্ট</button>
+      <button class="btn" id="aCsv">CSV ডাউনলোড</button>
+      <button class="btn" id="aJson">ব্যাকআপ (JSON)</button>
+    </div>
+    <div id="rows"></div>
+  </section>
+</main>
+
+<dialog id="ed"><form class="fm" id="ef" method="dialog">
+  <h2 id="eh">নতুন এজেন্ট</h2>
+  <label>নাম<input name="name" required maxlength="60"></label>
+  <div class="two">
+    <label>আইডি<input name="id" required maxlength="30" placeholder="AG-1050"></label>
+    <label>ফোন / WhatsApp<input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></label>
+  </div>
+  <div class="two">
+    <label>Telegram (ঐচ্ছিক)<input name="tg" maxlength="32" placeholder="username"></label>
+    <label>মাধ্যম<select name="method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Upay</option><option>Bank</option><option>Other</option></select></label>
+  </div>
+  <label>কাজের সময়<input name="hours" maxlength="30" placeholder="১০ AM – ১২ AM"></label>
+  <div class="two">
+    <label>রেটিং (০–৫)<input name="rating" type="number" min="0" max="5" step="0.1" value="4"></label>
+    <label>মোট লেনদেন<input name="deals" type="number" min="0" value="0"></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="ver"> ভেরিফাইড</label>
+  <label class="chk"><input type="checkbox" name="online" checked> অনলাইন</label>
+  <div class="err" id="eerr"></div>
+  <div class="row"><button class="btn" type="button" id="eCancel">বাতিল</button><button class="btn pri" type="submit" style="margin-left:auto">সেভ করুন</button></div>
+</form></dialog>
+
+<dialog id="im"><form class="fm" id="imf" method="dialog">
+  <h2>CSV ইমপোর্ট</h2>
+  <p class="meta" style="margin:0">প্রতি লাইনে: নাম,আইডি,ফোন,telegram,মাধ্যম,সময়</p>
+  <textarea id="imTa" rows="8"></textarea>
+  <div class="err" id="imErr"></div>
+  <div class="row"><button class="btn" type="button" id="imCancel">বাতিল</button><button class="btn pri" type="submit" style="margin-left:auto">ইমপোর্ট করুন</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
